@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACALME-SE</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;min-height:100vh;background:linear-gradient(135deg,#e0c3fc 0%,#8ec5fc 100%);padding:20px}
+.container{max-width:500px;margin:0 auto;background:#fff;border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,0.2);padding:40px}
+.hidden{display:none!important}
+h1{text-align:center;color:#9333ea;font-size:2.5em;margin-bottom:10px}
+.subtitle{text-align:center;color:#666;margin-bottom:30px}
+.autora{text-align:center;background:linear-gradient(135deg,#f3e7ff 0%,#e9d5ff 100%);padding:20px;border-radius:15px;margin-bottom:30px}
+.autora p{margin:5px 0;color:#7e22ce}
+.autora a{color:#ec4899;text-decoration:none;font-weight:bold}
+.btn{width:100%;padding:18px;margin:12px 0;border:none;border-radius:15px;font-size:1.1em;font-weight:bold;cursor:pointer;color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.btn-crise{background:linear-gradient(135deg,#ef4444 0%,#ec4899 100%)}
+.btn-pensamentos{background:linear-gradient(135deg,#a855f7 0%,#6366f1 100%)}
+.btn-historico{background:linear-gradient(135deg,#3b82f6 0%,#06b6d4 100%)}
+.btn-voltar{background:#6b7280;padding:12px;font-size:0.9em}
+.btn-audio{background:linear-gradient(135deg,#3b82f6 0%,#8b5cf6 100%)}
+.btn-proximo{background:linear-gradient(135deg,#10b981 0%,#059669 100%)}
+.btn-anterior{background:#9ca3af}
+.progresso{width:100%;height:8px;background:#e5e7eb;border-radius:10px;margin:20px 0}
+.progresso-barra{height:100%;background:linear-gradient(135deg,#a855f7 0%,#ec4899 100%);transition:width 0.5s}
+.etapa{text-align:center;padding:20px 0}
+.etapa-letra{font-size:4em;color:#9333ea;font-weight:bold;margin-bottom:20px}
+.etapa-titulo{font-size:1.8em;color:#1f2937;margin-bottom:20px}
+.etapa-texto{font-size:1.1em;color:#4b5563;line-height:1.8;margin-bottom:30px}
+.pensamento-card{background:linear-gradient(135deg,#fee2e2 0%,#dcfce7 100%);padding:25px;border-radius:15px;margin:20px 0}
+.pensamento-card h3{color:#dc2626;margin-bottom:10px}
+.pensamento-card .realista{color:#16a34a;margin-top:15px;padding-top:15px;border-top:2px solid #d1d5db}
+.referencia{background:#f3f4f6;padding:20px;border-radius:15px;margin-top:30px;text-align:center;font-size:0.85em;color:#6b7280}
+.emergencia{background:#fef3c7;padding:20px;border-radius:15px;margin-top:20px;text-align:center}
+.botoes-navegacao{display:flex;gap:10px;margin-top:20px}
+.heart{color:#ec4899;font-size:4em;text-align:center;animation:batimento 1.5s infinite}
+@keyframes batimento{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+</style>
+</head>
+<body>
+<div class="container">
+<div id="tela-inicio">
+<div class="heart">❤️</div>
+<h1>ACALME-SE</h1>
+<p class="subtitle">Apoio em Crises de Pânico</p>
+<div class="autora">
+<p><strong>Por Vilma Victal</strong></p>
+<p>Psicóloga CRP 15/5638</p>
+<a href="https://instagram.com/vilmavictalpsi" target="_blank">@vilmavictalpsi</a>
+</div>
+<button class="btn btn-crise" onclick="iniciarCrise()">🆘 Estou em Crise - Me Ajude Agora</button>
+<button class="btn btn-pensamentos" onclick="mostrarPensamentos()">💭 Pensamentos que Salvam</button>
+<button class="btn btn-historico" onclick="mostrarHistorico()">📊 Histórico de Crises</button>
+<div class="referencia">
+<strong>Referência Bibliográfica:</strong>
+<p>Rangé, B. & Borba, A. (2008). Vencendo o Pânico: Terapia Cognitivo-Comportamental</p>
+</div>
+<div class="emergencia">
+<strong>🚨 Em Emergência:</strong>
+<p>Entre em contato com seu terapeuta ou ligue <strong>192 (SAMU)</strong></p>
+</div>
+</div>
+<div id="tela-crise" class="hidden">
+<button class="btn btn-voltar" onclick="voltarInicio()">🏠 Voltar</button>
+<p style="text-align:center;color:#6b7280;margin:15px 0">Passo <span id="passo-atual">1</span> de 8</p>
+<div class="progresso"><div class="progresso-barra" id="barra-progresso" style="width:12.5%"></div></div>
+<div class="etapa" id="conteudo-etapa"></div>
+<div class="botoes-navegacao">
+<button class="btn btn-anterior" id="btn-anterior" onclick="voltarEtapa()" style="flex:1;display:none">← Anterior</button>
+<button class="btn btn-proximo" id="btn-proximo" onclick="proximaEtapa()" style="flex:1">Próximo →</button>
+</div>
+</div>
+<div id="tela-pensamentos" class="hidden">
+<button class="btn btn-voltar" onclick="voltarInicio()">🏠 Voltar</button>
+<h1 style="font-size:2em">💭 Pensamentos que Salvam</h1>
+<p style="text-align:center;color:#6b7280;margin:20px 0">Transforme pensamentos catastróficos em realistas</p>
+<div class="pensamento-card">
+<h3>❌ Catastrófico:</h3>
+<p>"Vou ter um ataque cardíaco!"</p>
+<div class="realista"><h3>✅ Realista:</h3><p>"São sintomas de ansiedade. Meu coração está saudável."</p></div>
+</div>
+<div class="pensamento-card">
+<h3>❌ Catastrófico:</h3>
+<p>"Vou desmaiar na frente de todos!"</p>
+<div class="realista"><h3>✅ Realista:</h3><p>"Desmaios por ansiedade são raros. Estou seguro."</p></div>
+</div>
+<div class="pensamento-card">
+<h3>❌ Catastrófico:</h3>
+<p>"Estou perdendo o controle!"</p>
+<div class="realista"><h3>✅ Realista:</h3><p>"Estou ansioso, mas no controle. Posso usar minhas técnicas."</p></div>
+</div>
+<div class="pensamento-card">
+<h3>❌ Catastrófico:</h3>
+<p>"Vou enlouquecer!"</p>
+<div class="realista"><h3>✅ Realista:</h3><p>"Ansiedade não causa loucura. É temporário."</p></div>
+</div>
+</div>
+<div id="tela-historico" class="hidden">
+<button class="btn btn-voltar" onclick="voltarInicio()">🏠 Voltar</button>
+<h1 style="font-size:2em">📊 Histórico de Crises</h1>
+<div id="lista-crises"></div>
+</div>
+</div>
+<script>
+const etapas=[
+{letra:'A',titulo:'Aceite a Ansiedade',texto:'Não lute contra ela. A ansiedade é desconfortável, mas não é perigosa.'},
+{letra:'C',titulo:'Contemple ao Redor',texto:'Observe seu ambiente. Nomeie 5 coisas que vê, 4 que pode tocar, 3 que ouve.'},
+{letra:'A',titulo:'Aja com a Ansiedade',texto:'Continue fazendo o que estava fazendo. Não fuja.'},
+{letra:'L',titulo:'Libere o Ar',texto:'Respire devagar. Inspire 3s, segure 3s, expire 6s.'},
+{letra:'M',titulo:'Mantenha no Presente',texto:'Concentre-se no agora. Não antecipe catástrofes.'},
+{letra:'E',titulo:'Examine seus Pensamentos',texto:'Questione: "Isso é real ou é a ansiedade falando?"'},
+{letra:'S',titulo:'Sinta o Medo, Não Fuja',texto:'O medo não vai te machucar. Permita que passe.'},
+{letra:'E',titulo:'Elogie-se',texto:'Você conseguiu! Reconheça sua coragem.'}
+];
+let etapaAtual=0;
+function mostrarTela(tela){
+document.querySelectorAll('.container>div').forEach(d=>d.classList.add('hidden'));
+document.getElementById(tela).classList.remove('hidden');
+}
+function voltarInicio(){
+etapaAtual=0;
+mostrarTela('tela-inicio');
+}
+function iniciarCrise(){
+etapaAtual=0;
+mostrarTela('tela-crise');
+atualizarEtapa();
+}
+function mostrarPensamentos(){
+mostrarTela('tela-pensamentos');
+}
+function mostrarHistorico(){
+mostrarTela('tela-historico');
+carregarHistorico();
+}
+function atualizarEtapa(){
+const etapa=etapas[etapaAtual];
+const progresso=((etapaAtual+1)/etapas.length)*100;
+document.getElementById('passo-atual').textContent=etapaAtual+1;
+document.getElementById('barra-progresso').style.width=progresso+'%';
+document.getElementById('conteudo-etapa').innerHTML=`
+<div class="etapa-letra">${etapa.letra}</div>
+<h2 class="etapa-titulo">${etapa.titulo}</h2>
+<p class="etapa-texto">${etapa.texto}</p>
+`;
+document.getElementById('btn-anterior').style.display=etapaAtual>0?'block':'none';
+document.getElementById('btn-proximo').textContent=etapaAtual===etapas.length-1?'Finalizar ✓':'Próximo →';
+}
+function proximaEtapa(){
+if(etapaAtual<etapas.length-1){
+etapaAtual++;
+atualizarEtapa();
+}else{
+alert('🎉 Parabéns! Você completou a técnica ACALME-SE!');
+voltarInicio();
+}
+}
+function voltarEtapa(){
+if(etapaAtual>0){
+etapaAtual--;
+atualizarEtapa();
+}
+}
+function carregarHistorico(){
+const crises=JSON.parse(localStorage.getItem('acalmese_crises')||'[]');
+const container=document.getElementById('lista-crises');
+if(crises.length===0){
+container.innerHTML='<p style="text-align:center;color:#6b7280;padding:40px">Nenhuma crise registrada ainda.</p>';
+}else{
+container.innerHTML=crises.map((c,i)=>`<div style="background:#dbeafe;padding:20px;border-radius:15px;margin:15px 0"><p><strong>${c.data}</strong></p></div>`).join('');
+}
+}
+</script>
+</body>
+</html>
